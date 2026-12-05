@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla Model Y - Guia de Entrega | CO-72-CZ</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #181b21;
+    --surface-hover: #1f232b;
+    --border: #2a2f3a;
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #e82127;
+    --accent-soft: rgba(232, 33, 39, 0.14);
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.14);
+    --blue: #3b82f6;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 24px 16px 64px;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1b1f27 0%, #12141a 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-red {
+    background: var(--accent-soft);
+    color: #ff6b6f;
+    border: 1px solid rgba(232, 33, 39, 0.35);
+  }
+
+  .badge-green {
+    background: var(--success-soft);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+
+  h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .plate {
+    display: inline-flex;
+    align-items: stretch;
+    background: #ffffff;
+    color: #111827;
+    border: 2px solid #111827;
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+  }
+
+  .plate-eu {
+    background: #003399;
+    color: #ffffff;
+    font-size: 0.65rem;
+    padding: 2px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.1;
+  }
+
+  .plate-num {
+    padding: 2px 10px;
+    display: flex;
+    align-items: center;
+  }
+
+  .countdown-bar {
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+
+  .countdown-timer {
+    font-weight: 700;
+    color: #60a5fa;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .progress-pill {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .checklist-group {
+    margin-bottom: 20px;
+  }
+
+  .checklist-group:last-child {
+    margin-bottom: 0;
+  }
+
+  h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .check-item:hover {
+    background: var(--surface-hover);
+    border-color: var(--border);
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--success);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-item.checked .check-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .check-title {
+    font-weight: 600;
+    font-size: 0.96rem;
+    display: block;
+  }
+
+  .check-desc {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .code-cell {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    color: #ff6b6f;
+  }
+
+  .notes-area {
+    width: 100%;
+    min-height: 100px;
+    background: #111318;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.93rem;
+    resize: vertical;
+  }
+
+  .notes-area:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .actions-row {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+
+  button {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover {
+    border-color: var(--text-muted);
+  }
+
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  button.primary:hover {
+    opacity: 0.92;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      color: #111;
+      padding: 0;
+    }
+    header, .section, .stat-card {
+      background: #fff !important;
+      color: #111 !important;
+      border-color: #ccc !important;
+    }
+    .subtitle, .stat-label, .check-desc, th, h3 {
+      color: #444 !important;
+    }
+    .actions-row, .countdown-bar {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge-row">
+      <span class="badge badge-red">Model Year 2027</span>
+      <span class="badge badge-green">Gigafactory Berlim (HW4)</span>
+    </div>
+    <h1>Tesla Model Y — Dossier de Entrega</h1>
+    <p class="subtitle">Ficha técnica do veículo e checklist interativa para a recolha</p>
+
+    <div class="hero-grid">
+      <div class="stat-card">
+        <div class="stat-label">Matrícula Portuguesa</div>
+        <div style="margin-top: 4px;">
+          <span class="plate">
+            <span class="plate-eu"><span>EU</span><span>P</span></span>
+            <span class="plate-num">CO-72-CZ</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Número de Chassis (VIN)</div>
+        <div class="stat-value" style="font-size: 0.96rem; margin-top: 6px;">XP7YGCFR1VB059894</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Data e Hora da Entrega</div>
+        <div class="stat-value" style="font-size: 0.98rem; margin-top: 6px;">07/12/2026 • 15:00</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Configuração</div>
+        <div class="stat-value" style="font-size: 0.98rem; margin-top: 6px;">Tração Traseira (RWD)</div>
+      </div>
+    </div>
+
+    <div class="countdown-bar">
+      <span>⏱️ <strong>Contagem decrescente para a entrega (07 Dez 2026, 15:00):</strong></span>
+      <span class="countdown-timer" id="countdown">A calcular...</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>1. Preparação Antes da Entrega</h2>
+      <span class="progress-pill" id="prep-progress">0 / 5 concluídos</span>
+    </div>
+
+    <label class="check-item">
+      <input type="checkbox" data-group="prep" id="prep-1">
+      <span>
+        <span class="check-title">Seguro automóvel e Carta Verde</span>
+        <span class="check-desc">Apólice emitida com a matrícula <strong>CO-72-CZ</strong> pronta para apresentar na entrega.</span>
+      </span>
+    </label>
+
+    <label class="check-item">
+      <input type="checkbox" data-group="prep" id="prep-2">
+      <span>
+        <span class="check-title">Documentos pessoais e financeiros</span>
+        <span class="check-desc">Cartão de Cidadão, Carta de Condução, comprovativo de pagamento e RRA (se aplicável).</span>
+      </span>
+    </label>
+
+    <label class="check-item">
+      <input type="checkbox" data-group="prep" id="prep-3">
+      <span>
+        <span class="check-title">App Tesla configurada com método de pagamento</span>
+        <span class="check-desc">Cartão associado na secção Carregamento para usar Superchargers na viagem de regresso.</span>
+      </span>
+    </label>
+
+    <label class="check-item">
+      <input type="checkbox" data-group="prep" id="prep-4">
+      <span>
+        <span class="check-title">Associar matrícula na Via Verde</span>
+        <span class="check-desc">Atualizar ou ativar o identificador para a matrícula CO-72-CZ.</span>
+      </span>
+    </label>
+
+    <label class="check-item">
+      <input type="checkbox" data-group="prep" id="prep-5">
+      <span>
+        <span class="check-title">Pedido de Dístico Verde (IMT)</span>
+        <span class="check-desc">Submeter no portal do IMT assim que o Documento Único Automóvel (DUA) estiver disponível.</span>
+      </span>
+    </label>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>2. Checklist de Inspeção no Centro de Entrega</h2>
+      <span class="progress-pill" id="insp-progress">0 / 8 concluídos</span>
+    </div>
+
+    <div class="checklist-group">
+      <h3>Identificação &amp; Exterior</h3>
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-1">
+        <span>
+          <span class="check-title">Conferir VIN e Matrícula</span>
+          <span class="check-desc">Confirmar <strong>XP7YGCFR1VB059894</strong> no para-brisas (lado do condutor) e chapas <strong>CO-72-CZ</strong> bem fixas.</span>
+        </span>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-2">
+        <span>
+          <span class="check-title">Pintura, carroçaria e alinhamento de painéis</span>
+          <span class="check-desc">Aproveitar a luz natural das 15:00 para inspecionar riscos, mossas e folgas nas portas e bagageira.</span>
+        </span>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-3">
+        <span>
+          <span class="check-title">Vidros, tejadilho panorâmico e óticas</span>
+          <span class="check-desc">Verificar ausência de lascas nos vidros e condensação excessiva nos faróis e farolins.</span>
+        </span>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-4">
+        <span>
+          <span class="check-title">Jantes, tampões e pneus</span>
+          <span class="check-desc">Confirmar ausência de riscos nas jantes e estado correto dos quatro pneus.</span>
+        </span>
+      </label>
+    </div>
+
+    <div class="checklist-group">
+      <h3>Interior, Eletrónica &amp; Acessórios</h3>
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-5">
+        <span>
+          <span class="check-title">Estofos, volante e consola central</span>
+          <span class="check-desc">Verificar acabamentos interiores, costuras dos bancos e funcionamento dos cintos de segurança.</span>
+        </span>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-6">
+        <span>
+          <span class="check-title">Ecrã, câmaras, vidros elétricos e AC</span>
+          <span class="check-desc">Testar abertura/fecho de todos os vidros, espelhos, climatização e câmaras exteriores.</span>
+        </span>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-7">
+        <span>
+          <span class="check-title">2 Cartões-chave e Chave no Telemóvel</span>
+          <span class="check-desc">Confirmar receção dos 2 cartões físicos e emparelhar o telemóvel via Bluetooth.</span>
+        </span>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" data-group="insp" id="insp-8">
+        <span>
+          <span class="check-title">Kit de carregamento e segurança na bagageira</span>
+          <span class="check-desc">Confirmar Cabo Tipo 2, gancho de reboque, triângulo de pré-sinalização e colete refletor.</span>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>3. Notas &amp; Observações da Entrega</h2>
+    </div>
+    <textarea class="notes-area" id="delivery-notes" placeholder="Escreve aqui qualquer observação, número de lugar no parque ou anomalia detetada para reportar na app Tesla..."></textarea>
+    <div class="actions-row">
+      <button type="button" onclick="resetAll()">Limpar Checklist</button>
+      <button type="button" class="primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>4. Descodificação Completa do VIN</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Posição</th>
+          <th>Código</th>
+          <th>Significado Técnico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 – 3</td>
+          <td class="code-cell">XP7</td>
+          <td>Tesla Alemanha (fabricado na Europa)</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="code-cell">Y</td>
+          <td>Modelo: Tesla Model Y</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="code-cell">G</td>
+          <td>Carroçaria: SUV 5 portas, volante à esquerda (LHD)</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="code-cell">C</td>
+          <td>Sistema de retenção / airbags padrão europeu</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="code-cell">F</td>
+          <td>Propulsão 100% elétrica a bateria</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="code-cell">R</td>
+          <td>Motorização: Motor único traseiro (RWD)</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="code-cell">1</td>
+          <td>Dígito de validação matemática</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="code-cell">V</td>
+          <td>Ano-modelo: <strong>2027</strong> (Model Year 2027)</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="code-cell">B</td>
+          <td>Fábrica: Gigafactory Berlim-Brandemburgo</td>
+        </tr>
+        <tr>
+          <td>12 – 17</td>
+          <td class="code-cell">059894</td>
+          <td>Número de série individual de produção</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'tesla_modely_co72cz_v1';
+
+  function updateCountdown() {
+    const target = new Date('2026-12-07T15:00:00+00:00').getTime();
+    const now = Date.now();
+    const diff = target - now;
+    const el = document.getElementById('countdown');
+
+    if (diff <= 0) {
+      el.textContent = 'Chegou a hora da entrega!';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    el.textContent = `${days}d ${hours}h ${mins}m`;
+  }
+
+  function updateProgress() {
+    ['prep', 'insp'].forEach(group => {
+      const boxes = document.querySelectorAll(`input[data-group="${group}"]`);
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      document.getElementById(`${group}-progress`).textContent = `${checked} / ${boxes.length} concluídos`;
+    });
+  }
+
+  function saveState() {
+    const state = { checks: {}, notes: document.getElementById('delivery-notes').value };
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      state.checks[cb.id] = cb.checked;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const state = JSON.parse(raw);
+      if (state.checks) {
+        Object.entries(state.checks).forEach(([id, val]) => {
+          const cb = document.getElementById(id);
+          if (cb) {
+            cb.checked = val;
+            cb.closest('.check-item').classList.toggle('checked', val);
+          }
+        });
+      }
+      if (state.notes) {
+        document.getElementById('delivery-notes').value = state.notes;
+      }
+    } catch (e) {}
+  }
+
+  function resetAll() {
+    if (!confirm('Queres limpar todas as marcações e notas?')) return;
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+      cb.closest('.check-item').classList.remove('checked');
+    });
+    document.getElementById('delivery-notes').value = '';
+    localStorage.removeItem(STORAGE_KEY);
+    updateProgress();
+  }
+
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      updateProgress();
+      saveState();
+    });
+  });
+
+  document.getElementById('delivery-notes').addEventListener('input', saveState);
+
+  loadState();
+  updateProgress();
+  updateCountdown();
+  setInterval(updateCountdown, 30000);
+</script>
+</body>
+</html>
