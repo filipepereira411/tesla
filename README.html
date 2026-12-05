@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema de Otimização - Viagem do Filipe</title>
+</head>
+<body>
+
+    <h1>Problema de Otimização — A viagem do Filipe</h1>
+
+    <h2>Enunciado</h2>
+
+    <p>
+        O Filipe vai realizar uma viagem num automóvel elétrico Tesla,
+        desde Casais dos Penedos (Cataxo), em Portugal, até Sevilha,
+        em Espanha, com uma paragem em Monte Gordo.
+    </p>
+
+    <p>
+        Antes de iniciar a viagem, verifica que os pneus do Tesla
+        apresentam algum desgaste. Além disso, sabe que o consumo
+        de energia da bateria aumenta com a velocidade, pelo que
+        pretende escolher uma velocidade média que permita minimizar
+        o tempo total da viagem.
+    </p>
+
+    <p>
+        O tempo total de viagem, em minutos, é modelado pela função:
+    </p>
+
+    <p><strong>T(v) = 180/v + 0,015v² + 12</strong></p>
+
+    <p>
+        Em que v representa a velocidade média, em km/h.
+    </p>
+
+    <ul>
+        <li>O primeiro termo representa o tempo de deslocação.</li>
+        <li>O segundo termo traduz o aumento do tempo associado ao consumo
+        de energia, ao desgaste dos pneus e às condições de circulação.</li>
+        <li>O terceiro termo corresponde aos 12 minutos previstos para
+        a paragem em Monte Gordo.</li>
+    </ul>
+
+    <p>
+        Recorrendo à função de taxa de variação instantânea, determina
+        a velocidade média que minimiza o tempo total de viagem do Filipe.
+    </p>
+
+    <p>
+        Apresenta o resultado em km/h, arredondado às décimas.
+    </p>
+
+    <h2>Resolução</h2>
+
+    <h3>1. Calcular a primeira derivada</h3>
+
+    <p>T(v) = 180v⁻¹ + 0,015v² + 12</p>
+    <p>T'(v) = -180v⁻² + 0,03v</p>
+    <p><strong>T'(v) = -180/v² + 0,03v</strong></p>
+
+    <h3>2. Igualar a primeira derivada a zero</h3>
+
+    <p>-180/v² + 0,03v = 0</p>
+    <p>0,03v = 180/v²</p>
+    <p>0,03v³ = 180</p>
+    <p>v³ = 180/0,03</p>
+    <p>v³ = 6000</p>
+    <p>v = ∛6000</p>
+    <p><strong>v ≈ 18,1712 km/h</strong></p>
+
+    <h3>3. Confirmar que é um mínimo</h3>
+
+    <p>T''(v) = 360/v³ + 0,03</p>
+
+    <p>
+        Como v é positivo, a segunda derivada é sempre positiva.
+        Portanto, a função apresenta um mínimo.
+    </p>
+
+    <h3>4. Resposta final</h3>
+
+    <p>
+        A velocidade média que minimiza o tempo total de viagem
+        do Filipe é de <strong>18,2 km/h</strong>, arredondada às décimas.
+    </p>
+
+</body>
+</html>
