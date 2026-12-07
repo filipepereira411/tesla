@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Model Y Juniper - CO-72-CZ | Carregamento 7 Pinos</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --card-bg: #141418;
+            --accent-blue: #00d2ff;
+            --accent-glow: #ffd700;
+            --text-main: #f4f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #27272f;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Matrícula Portuguesa */
+        .license-plate {
+            display: inline-flex;
+            align-items: center;
+            background: #ffffff;
+            color: #111111;
+            border: 3px solid #111111;
+            border-radius: 6px;
+            overflow: hidden;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin: 10px 0;
+        }
+        .plate-eu {
+            background: #003399;
+            color: #ffffff;
+            padding: 4px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            line-height: 1.1;
+        }
+        .plate-stars {
+            color: #ffcc00;
+            font-size: 0.6rem;
+            margin-bottom: 2px;
+        }
+        .plate-number {
+            padding: 4px 16px;
+            font-family: monospace;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .spec-list {
+            list-style: none;
+        }
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+        .spec-label {
+            color: var(--text-muted);
+        }
+        .spec-val {
+            font-weight: 600;
+        }
+        /* Conector 7 Pinos (Type 2) Interativo */
+        .connector-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .type2-socket {
+            width: 180px;
+            height: 180px;
+            background: #1f2028;
+            border: 4px solid #3f4152;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            box-shadow: inset 0 0 20px #000, 0 0 25px rgba(0, 210, 255, 0.15);
+        }
+        .pin-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .pin {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2c2e3b;
+            border: 2px solid #55586e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .pin.small {
+            width: 18px;
+            height: 18px;
+            font-size: 0.55rem;
+        }
+        .pin:hover, .pin.active {
+            background: var(--accent-blue);
+            border-color: #fff;
+            color: #000;
+            box-shadow: 0 0 12px var(--accent-blue);
+            transform: scale(1.15);
+        }
+        .pin-info {
+            margin-top: 15px;
+            text-align: center;
+            min-height: 45px;
+            font-size: 0.9rem;
+            color: var(--accent-glow);
+        }
+        /* Cena Humorística Candeeiro */
+        .meme-box {
+            background: radial-gradient(circle at top, rgba(255, 215, 0, 0.18), var(--card-bg) 70%);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            text-align: center;
+        }
+        .lamp-svg {
+            width: 140px;
+            height: 140px;
+            margin: 10px auto;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+        }
+        .btn-charge {
+            background: var(--accent-blue);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+        .btn-charge:hover {
+            opacity: 0.85;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #27272f;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 42%;
+            background: linear-gradient(90deg, #00d2ff, #00ff88);
+            transition: width 0.4s ease;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">EDIÇÃO JUNIPER • CARREGAMENTO AC</div>
+            <h1>Tesla Model Y Juniper</h1>
+            <div class="license-plate" title="Matrícula Portuguesa">
+                <div class="plate-eu">
+                    <span class="plate-stars">★★★</span>
+                    <span>P</span>
+                </div>
+                <div class="plate-number">CO-72-CZ</div>
+            </div>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h2>⚡ Ficha Técnica & Carga</h2>
+                <ul class="spec-list">
+                    <li><span class="spec-label">Modelo</span><span class="spec-val">Model Y (Juniper)</span></li>
+                    <li><span class="spec-label">Matrícula</span><span class="spec-val">CO-72-CZ</span></li>
+                    <li><span class="spec-label">Conector AC</span><span class="spec-val">Type 2 (7 Pinos)</span></li>
+                    <li><span class="spec-label">Potência AC Máx.</span><span class="spec-val">11 kW (Trifásico)</span></li>
+                    <li><span class="spec-label">Estado Bateria</span><span class="spec-val" id="batt-text">42%</span></li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="batt-bar"></div>
+                </div>
+                <button class="btn-charge" onclick="simularCarga()">⚡ Ligar Cabo 7 Pinos</button>
+            </div>
+
+            <div class="card">
+                <h2>🔌 Esquema Conector 7 Pinos</h2>
+                <div class="connector-wrapper">
+                    <div class="type2-socket">
+                        <div class="pin-row">
+                            <div class="pin small" onclick="mostrarPino('PP - Proximity Pilot (Deteção do cabo)')">PP</div>
+                            <div class="pin small" onclick="mostrarPino('CP - Control Pilot (Comunicação com o Tesla)')">CP</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin" onclick="mostrarPino('L1 - Fase 1 (230V AC)')">L1</div>
+                            <div class="pin" onclick="mostrarPino('N - Neutro')">N</div>
+                            <div class="pin" onclick="mostrarPino('PE - Terra de Proteção')">PE</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin" onclick="mostrarPino('L2 - Fase 2 (Trifásico)')">L2</div>
+                            <div class="pin" onclick="mostrarPino('L3 - Fase 3 (Trifásico)')">L3</div>
+                        </div>
+                    </div>
+                    <div class="pin-info" id="pin-desc">Clica num dos 7 pinos para ver a função</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card meme-box">
+            <h2>💡 Modo Fusão: Cabeça-Candeeiro</h2>
+            <p style="color: var(--text-muted); margin-bottom: 10px;">Fonte de energia alternativa de 3 tulipas ligada diretamente ao Model Y Juniper.</p>
+            <svg class="lamp-svg" viewBox="0 0 200 200">
+                <!-- Base do candeeiro no teto -->
+                <ellipse cx="100" cy="45" rx="35" ry="12" fill="#f5e6ab" stroke="#d4af37" stroke-width="2"/>
+                <!-- Tulipas luminosas -->
+                <path d="M55 35 L40 15 Q55 5 70 15 Z" fill="#fffbe0" stroke="#ffd700" stroke-width="2"/>
+                <path d="M100 25 L85 5 Q100 -5 115 5 Z" fill="#fffbe0" stroke="#ffd700" stroke-width="2"/>
+                <path d="M145 35 L130 15 Q145 5 160 15 Z" fill="#fffbe0" stroke="#ffd700" stroke-width="2"/>
+                <!-- Cabeça fundida -->
+                <circle cx="100" cy="105" r="45" fill="#f1c27d"/>
+                <!-- Cabelo -->
+                <path d="M55 95 Q60 55 100 55 Q140 55 145 95 Q130 75 100 75 Q70 75 55 95 Z" fill="#221c18"/>
+                <!-- Óculos redondos -->
+                <circle cx="82" cy="102" r="14" fill="rgba(0,210,255,0.15)" stroke="#2b1d14" stroke-width="3"/>
+                <circle cx="118" cy="102" r="14" fill="rgba(0,210,255,0.15)" stroke="#2b1d14" stroke-width="3"/>
+                <line x1="96" y1="102" x2="104" y2="102" stroke="#2b1d14" stroke-width="3"/>
+                <!-- Olhos arregalados -->
+                <circle cx="82" cy="102" r="4" fill="#111"/>
+                <circle cx="118" cy="102" r="4" fill="#111"/>
+                <!-- Sobrancelhas -->
+                <path d="M68 85 Q82 80 96 86" fill="none" stroke="#221c18" stroke-width="3"/>
+                <path d="M104 86 Q118 80 132 85" fill="none" stroke="#221c18" stroke-width="3"/>
+                <!-- Expressão boca/dentes -->
+                <rect x="88" y="124" width="24" height="8" rx="2" fill="#fff"/>
+                <line x1="94" y1="124" x2="94" y2="132" stroke="#ccc" stroke-width="1"/>
+                <line x1="100" y1="124" x2="100" y2="132" stroke="#ccc" stroke-width="1"/>
+                <line x1="106" y1="124" x2="106" y2="132" stroke="#ccc" stroke-width="1"/>
+            </svg>
+            <p id="status-energia" style="font-weight: 600; color: #ffd700;">Potência gerada pelo candeeiro: 3x 60W (Modo Turbo)</p>
+        </div>
+
+        <footer>
+            tesla_7pinos.html • Simulador Tesla Model Y Juniper (CO-72-CZ)
+        </footer>
+    </div>
+
+    <script>
+        let carga = 42;
+        let intervalo = null;
+
+        function mostrarPino(texto) {
+            document.getElementById('pin-desc').textContent = texto;
+        }
+
+        function simularCarga() {
+            if (intervalo) return;
+            document.getElementById('status-energia').textContent = "⚡ A carregar CO-72-CZ via 7 pinos (Type 2)...";
+            intervalo = setInterval(() => {
+                if (carga < 100) {
+                    carga += 1;
+                    document.getElementById('batt-text').textContent = carga + "%";
+                    document.getElementById('batt-bar').style.width = carga + "%";
+                } else {
+                    clearInterval(intervalo);
+                    intervalo = null;
+                    document.getElementById('status-energia').textContent = "✅ Bateria a 100%! Candeeiro em repouso.";
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>
