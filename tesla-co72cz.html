@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tesla Model Y Juniper - CO-72-CZ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #0f0f0f;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #1a1a1a, #111);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      border: 1px solid #2a2a2a;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .model {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .trim {
+      font-size: 14px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .plate {
+      background: #e8e8e8;
+      color: #111;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      border: 2px solid #ccc;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .car-image {
+      width: 100%;
+      height: 180px;
+      background: #1c1c1c;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .car-image::before {
+      content: "Model Y Juniper";
+      color: #333;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat {
+      background: #222;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1a2e1a;
+      border: 1px solid #2d4a2d;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <div class="model">Tesla Model Y</div>
+        <div class="trim">Juniper · Long Range AWD</div>
+      </div>
+      <div class="plate">CO-72-CZ</div>
+    </div>
+
+    <div class="car-image">
+      <!-- Aqui podes colocar uma imagem real do teu carro se quiseres -->
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Bateria</div>
+        <div class="stat-value">78%</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Autonomia</div>
+        <div class="stat-value">412 km</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Estado</div>
+        <div class="stat-value">Parado</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Temperatura</div>
+        <div class="stat-value">21°C</div>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="status-dot"></div>
+      <div>Pronto · Sentry Mode ativo</div>
+    </div>
+
+    <div class="footer">
+      CO-72-CZ · Model Y Juniper
+    </div>
+  </div>
+</body>
+</html>
